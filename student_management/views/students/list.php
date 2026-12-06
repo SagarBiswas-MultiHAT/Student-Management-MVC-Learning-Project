@@ -35,13 +35,13 @@
             <?php if (!empty($students) && is_array($students)): foreach ($students as $student): ?>
                 <!--  -->
                     <tr>
-                        <td><?php echo $student['id']; ?></td>
-                        <td><?php echo $student['name']; ?></td>
-                        <td><?php echo $student['email']; ?></td>
+                        <td><?php echo htmlspecialchars($student['id'], ENT_QUOTES, 'UTF-8'); ?></td>
+                        <td><?php echo htmlspecialchars($student['name'], ENT_QUOTES, 'UTF-8'); ?></td>
+                        <td><?php echo htmlspecialchars($student['email'], ENT_QUOTES, 'UTF-8'); ?></td>
                         <td>
-                            <a href="index.php?controller=student&action=view&id=<?php echo $student['id']; ?>">View</a>
-                            <a href="index.php?controller=student&action=edit&id=<?php echo $student['id']; ?>">Edit</a>
-                            <a href="index.php?controller=student&action=delete&id=<?php echo $student['id']; ?>">Delete</a>
+                            <a href="index.php?controller=student&action=view&id=<?php echo htmlspecialchars($student['id'], ENT_QUOTES, 'UTF-8'); ?>">View</a>
+                            <a href="index.php?controller=student&action=edit&id=<?php echo htmlspecialchars($student['id'], ENT_QUOTES, 'UTF-8'); ?>">Edit</a>
+                            <a href="index.php?controller=student&action=delete&id=<?php echo htmlspecialchars($student['id'], ENT_QUOTES, 'UTF-8'); ?>">Delete</a>
                         </td>
                     </tr>
                 <?php endforeach;
